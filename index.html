@@ -96,6 +96,31 @@ section.alt .bloque{background:var(--crema)}
 .barra .n{font-family:'Fraunces',serif;font-size:26px;font-weight:900;color:var(--oro-c);line-height:1}
 .barra .l{font-size:12px;color:#C9C2B6;margin-top:6px}
 
+/* ── planes ── */
+.planes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.plan{background:var(--hueso);border:1px solid var(--arena);border-radius:18px;padding:26px 18px;
+  display:flex;flex-direction:column;position:relative;box-shadow:0 3px 14px rgba(36,30,25,.06)}
+.plan.best{border:2px solid var(--oro);box-shadow:var(--sombra)}
+.plan .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--oro);
+  color:#fff;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:5px 12px;
+  border-radius:100px;white-space:nowrap;text-transform:uppercase}
+.plan h3{font-size:18px;margin-bottom:2px;line-height:1.15}
+.plan .para{font-size:12.5px;color:var(--tenue);margin-bottom:14px;min-height:52px;line-height:1.45}
+.plan .pags{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--terra);margin-bottom:12px}
+.plan .lista{font-size:13.5px;color:var(--tenue)}
+.plan .lista s{text-decoration:line-through;text-decoration-thickness:2px}
+.plan .val{font-family:'Fraunces',serif;font-size:clamp(26px,2.6vw,31px);font-weight:900;
+  color:var(--olivo);line-height:1;margin:4px 0 2px;letter-spacing:-.5px}
+.plan .cop{font-size:12.5px;color:var(--suave);font-weight:600;margin-bottom:6px}
+.plan .dto{display:inline-block;background:var(--oro-s);color:#6B4E06;font-size:11.5px;
+  font-weight:700;padding:4px 12px;border-radius:100px;margin-bottom:16px}
+.plan .checks{flex:1;margin-bottom:16px}
+.plan .checks li{font-size:12.5px;padding:6px 0 6px 22px;line-height:1.45}
+.plan .checks li::before{left:0}
+.plan .pie{border-top:1px solid var(--arena);padding-top:14px;font-size:13px;color:var(--suave)}
+.plan .pie b{color:var(--olivo)}
+
 /* ── precio ── */
 .precio{background:var(--hueso);border:2px solid var(--oro);border-radius:20px;
   padding:40px 34px;box-shadow:var(--sombra);text-align:center;max-width:660px;margin:0 auto}
@@ -142,10 +167,13 @@ table.terms td:last-child{color:var(--suave)}
 .foot{background:var(--olivo-p);color:#A79E92;padding:38px 0;text-align:center;font-size:13.5px}
 .foot b{color:#fff}
 
+@media(max-width:1040px){.planes{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(max-width:620px){.planes{grid-template-columns:1fr}.plan.best{order:-1}}
 @media(max-width:900px){
   .g2,.g3,.mapa,.cuotas{grid-template-columns:1fr}
   .pasos{grid-template-columns:repeat(2,1fr)}
   .barras{grid-template-columns:1fr}
+  .plan .para{min-height:0}
   table.terms td{display:block;width:100%!important}
   table.terms td:first-child{padding-bottom:0;border-bottom:none}
 }
@@ -166,7 +194,8 @@ table.terms td:last-child{color:var(--suave)}
       <div><b>Preparada para</b> Zamira Eslait · Alo Beirut, Yahabibi</div>
       <div><b>Dominio</b> alobeirutyahabibi.com</div>
       <div><b>Vigencia</b> 30 días desde la entrega</div>
-      <div><b>Inversión</b> $2.100.000 COP</div>
+      <div><b>Planes</b> Cuatro opciones, de 6 a 20 páginas</div>
+      <div><b>Inversión</b> Desde $1.020.000 COP</div>
     </div>
   </div>
 </header>
@@ -217,10 +246,12 @@ table.terms td:last-child{color:var(--suave)}
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Qué se construye</div>
-      <h2>Quince páginas, y cada una existe por una razón</h2>
-      <p>No son quince páginas para que se vea grande. Cada una responde a algo distinto
-        que la gente escribe en Google, y por eso cada una puede traer clientes por su
-        cuenta. Un sitio de una sola página compite por una búsqueda; este compite por quince.</p>
+      <h2>Cada página existe por una razón</h2>
+      <p>Ninguna página está para que el sitio se vea grande. Cada una responde a algo distinto
+        que la gente escribe en Google, y por eso cada una puede traer clientes por su cuenta.
+        Un sitio de una sola página compite por una búsqueda; este compite por quince. Abajo
+        está el mapa del <b>plan Completo</b>. El plan Esencial cubre seis de ellas, el plan Con
+        eventos llega a diez, y el plan de ciudades añade cinco páginas más.</p>
     </div>
     <div class="mapa">
       <div class="bloque">
@@ -272,8 +303,7 @@ table.terms td:last-child{color:var(--suave)}
     </div>
     <div class="grid g2">
       <div class="card"><h3>Una búsqueda objetivo por página</h3>
-        <p>Cada una de las quince páginas se escribe apuntando a algo concreto que la gente
-          teclea. Sin repetirse entre ellas, porque dos páginas peleando por la misma
+        <p>Cada página se escribe apuntando a algo concreto que la gente teclea. Sin repetirse entre ellas, porque dos páginas peleando por la misma
           búsqueda se estorban en lugar de ayudarse.</p></div>
       <div class="card"><h3>SEO técnico completo</h3>
         <p>Títulos y descripciones escritos uno por uno, datos estructurados de negocio
@@ -336,19 +366,97 @@ table.terms td:last-child{color:var(--suave)}
   <div class="wrap">
     <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
       <div class="eyebrow">La inversión</div>
-      <h2>Lo que cuesta, y lo que costaría</h2>
-      <p style="margin:0 auto">Quince páginas al valor con el que cotizo normalmente
-        ($300.000 por página) suman $4.500.000. Este es el precio que les hago a ustedes.</p>
+      <h2>Cuatro formas de hacerlo. La misma tarifa para ustedes.</h2>
+      <p style="margin:0 auto">Elijan el que les cuadre hoy. Se puede empezar por el pequeño
+        y crecer después: las páginas que se agreguen más adelante cuestan lo mismo por página
+        que si las hubieran pedido desde el principio.</p>
     </div>
 
-    <div class="precio">
-      <div class="lista">Valor de lista · 15 páginas con SEO y Google &nbsp; <s>$4.500.000 COP</s></div>
-      <div class="val">$2.100.000</div>
-      <div class="cop">COP · todo el proyecto, pago en tres cuotas</div>
-      <div class="sello">Tarifa de acompañamiento a marca en crecimiento</div>
-      <p class="nota">Este precio existe porque creo en lo que están construyendo,
-        no porque el trabajo valga menos. Es el mismo sitio, el mismo posicionamiento
-        y el mismo cuidado que en cualquier otro proyecto.</p>
+    <div class="planes">
+
+      <div class="plan">
+        <h3>Esencial</h3>
+        <div class="para">Para estar en Google y tener dónde mandar a la gente, sin más.</div>
+        <div class="pags">6 páginas</div>
+        <div class="lista"><s>$2.160.000</s></div>
+        <div class="val">$1.020.000</div>
+        <div class="cop">COP · en tres cuotas</div>
+        <div class="dto">53% menos</div>
+        <ul class="checks">
+          <li>Inicio, historia, menú, servicio completo, dónde atendemos y contacto</li>
+          <li>SEO técnico completo</li>
+          <li>Perfil de Google Business verificado</li>
+          <li>Linktree incluido</li>
+          <li>Sin hosting ni mensualidad</li>
+        </ul>
+        <div class="pie">Desde <b>$510.000</b> para arrancar</div>
+      </div>
+
+      <div class="plan">
+        <h3>Con eventos</h3>
+        <div class="para">Lo mismo, más una página para cada evento que de verdad mueve el negocio.</div>
+        <div class="pags">10 páginas</div>
+        <div class="lista"><s>$3.200.000</s></div>
+        <div class="val">$1.500.000</div>
+        <div class="cop">COP · en tres cuotas</div>
+        <div class="dto">53% menos</div>
+        <ul class="checks">
+          <li><b>Todo lo del plan Esencial</b></li>
+          <li>Página propia para matrimonios</li>
+          <li>Página propia para quinceañeros</li>
+          <li>Página propia para bautizos y baby showers</li>
+          <li>Página propia para picadas y pasabocas árabes</li>
+        </ul>
+        <div class="pie">Desde <b>$750.000</b> para arrancar</div>
+      </div>
+
+      <div class="plan best">
+        <div class="badge">Lo que yo haría</div>
+        <h3>Completo</h3>
+        <div class="para">Una página por cada cosa que la gente busca. Aquí es donde el SEO empieza a trabajar de verdad.</div>
+        <div class="pags">15 páginas</div>
+        <div class="lista"><s>$4.500.000</s></div>
+        <div class="val">$2.100.000</div>
+        <div class="cop">COP · en tres cuotas</div>
+        <div class="dto">53% menos</div>
+        <ul class="checks">
+          <li><b>Todo lo del plan Con eventos</b></li>
+          <li>Se suman despedidas de soltera y eventos corporativos</li>
+          <li>Quipes, deditos y empanadas con página propia</li>
+          <li>Zamira, el equipo y la historia con espacio de verdad</li>
+          <li>Compite por quince búsquedas en vez de una</li>
+        </ul>
+        <div class="pie">Desde <b>$1.050.000</b> para arrancar</div>
+      </div>
+
+      <div class="plan">
+        <h3>Completo + ciudades</h3>
+        <div class="para">Si la idea es que el catering viaje, cada ciudad necesita su propia página.</div>
+        <div class="pags">20 páginas</div>
+        <div class="lista"><s>$5.800.000</s></div>
+        <div class="val">$2.700.000</div>
+        <div class="cop">COP · en tres cuotas</div>
+        <div class="dto">53% menos</div>
+        <ul class="checks">
+          <li><b>Todo lo del plan Completo</b></li>
+          <li>Página dedicada para Bogotá, Medellín, Cartagena, Barranquilla y Cali</li>
+          <li>Cada ciudad compite por su propia búsqueda local</li>
+          <li>Es el plan que más sentido tiene si quieren llenar la agenda fuera de Bogotá</li>
+        </ul>
+        <div class="pie">Desde <b>$1.350.000</b> para arrancar</div>
+      </div>
+
+    </div>
+
+    <div class="precio" style="margin-top:26px;border-width:1px;border-color:var(--arena);text-align:left;max-width:820px">
+      <p style="font-size:14.5px;color:var(--suave);margin-bottom:14px"><b style="color:var(--tinta)">De dónde salen estos precios, para que no parezcan inventados.</b>
+        Mi tarifa normal es $600.000 de montaje más $260.000 por página. La tarifa que les hago
+        a ustedes es <b style="color:var(--tinta)">$300.000 de montaje más $120.000 por página</b>.
+        Los cuatro planes salen de esa misma cuenta, por eso el descuento es el mismo 53% en todos:
+        no hay un plan preparado para que se vea caro al lado del otro.</p>
+      <p class="nota" style="margin-top:0;padding-top:16px">Este precio existe porque creo en lo
+        que están construyendo, no porque el trabajo valga menos. Es el mismo cuidado en el plan
+        de seis páginas que en el de veinte.</p>
     </div>
 
     <div class="aparte">
@@ -370,13 +478,24 @@ table.terms td:last-child{color:var(--suave)}
       <p>Pensado para un negocio que factura por evento y no por mes.</p>
     </div>
     <div class="cuotas">
-      <div class="cuota"><div class="p">50%</div><div class="m">$1.050.000</div>
-        <div class="c">Para arrancar. Con esto se reserva el tiempo de trabajo y se inicia la estructura y los textos.</div></div>
-      <div class="cuota"><div class="p">25%</div><div class="m">$525.000</div>
-        <div class="c">Al aprobar el diseño, cuando ya vieron cómo se ve y dieron el visto bueno.</div></div>
-      <div class="cuota"><div class="p">25%</div><div class="m">$525.000</div>
-        <div class="c">Al publicar, con el sitio en línea, el dominio conectado y Google funcionando.</div></div>
+      <div class="cuota"><div class="p">50%</div><div class="m">Para arrancar</div>
+        <div class="c">Con esto se reserva el tiempo de trabajo y se inicia la estructura y los textos.</div></div>
+      <div class="cuota"><div class="p">25%</div><div class="m">Al aprobar el diseño</div>
+        <div class="c">Cuando ya vieron cómo se ve y dieron el visto bueno.</div></div>
+      <div class="cuota"><div class="p">25%</div><div class="m">Al publicar</div>
+        <div class="c">Con el sitio en línea, el dominio conectado y Google funcionando.</div></div>
     </div>
+
+    <table class="terms" style="margin-top:26px">
+      <tr><td style="width:230px">Esencial · $1.020.000</td>
+          <td>$510.000 para arrancar · $255.000 al aprobar · $255.000 al publicar</td></tr>
+      <tr><td>Con eventos · $1.500.000</td>
+          <td>$750.000 para arrancar · $375.000 al aprobar · $375.000 al publicar</td></tr>
+      <tr><td>Completo · $2.100.000</td>
+          <td>$1.050.000 para arrancar · $525.000 al aprobar · $525.000 al publicar</td></tr>
+      <tr><td>Completo + ciudades · $2.700.000</td>
+          <td>$1.350.000 para arrancar · $675.000 al aprobar · $675.000 al publicar</td></tr>
+    </table>
   </div>
 </section>
 
@@ -391,8 +510,8 @@ table.terms td:last-child{color:var(--suave)}
         <p>Una sesión para recoger la historia, el menú y las fotos. Ustedes entregan
           imágenes y datos; yo me encargo del resto.</p></div>
       <div class="paso"><div class="n">2</div><h3>Estructura y textos</h3>
-        <p>Escribo las quince páginas con su búsqueda objetivo y se las paso para revisión
-          antes de diseñar nada.</p></div>
+        <p>Escribo las páginas del plan que elijan, cada una con su búsqueda objetivo, y se
+          las paso para revisión antes de diseñar nada.</p></div>
       <div class="paso"><div class="n">3</div><h3>Diseño</h3>
         <p>Aplicado sobre el manual de marca y los logos que ya tienen. Aquí entra la
           primera ronda de ajustes.</p></div>
@@ -415,7 +534,7 @@ table.terms td:last-child{color:var(--suave)}
         después.</p>
     </div>
     <table class="terms">
-      <tr><td>Incluido</td><td>Quince páginas escritas y diseñadas, SEO técnico y de contenido,
+      <tr><td>Incluido</td><td>Las páginas del plan elegido, escritas y diseñadas, SEO técnico y de contenido,
         perfil de Google Business verificado, linktree, publicación en GitHub Pages, conexión
         del dominio y una guía corta de actualización.</td></tr>
       <tr><td>Rondas de ajustes</td><td><b>Dos rondas incluidas:</b> una sobre el diseño y otra
@@ -429,7 +548,8 @@ table.terms td:last-child{color:var(--suave)}
         contando con que el material llegue completo en la primera semana.</td></tr>
       <tr><td>No incluye</td><td>Fotografía profesional de los platos, pauta publicitaria
         en Google o Meta, manejo mensual de redes sociales, ni redacción de nuevas páginas
-        después de las quince acordadas. Todo eso se puede cotizar aparte cuando lo necesiten.</td></tr>
+        después de las acordadas en el plan. Páginas adicionales se cotizan a $120.000 cada una,
+        la misma tarifa del plan, sin recargo por pedirlas después.</td></tr>
       <tr><td>De quién es todo</td><td>El dominio queda a nombre de Zamira Eslait. El sitio,
         los textos y el repositorio quedan de ustedes, con los accesos entregados. Si mañana
         quieren trabajar con otra persona, se llevan todo sin pedirme permiso.</td></tr>
